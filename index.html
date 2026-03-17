@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosechApp | Inteligencia para el Campo Colombiano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE DISEÑO (Estilo Figma) --- */
+        :root {
+            --primary-green: #2D5A27; /* Verde Bosque Andino */
+            --dark-green: #1E3C1A;
+            --cream-bg: #FDFCF9; /* Fondo crema suave */
+            --earth-brown: #6F4E37; /* Café Tostado */
+            --gold-accent: #D4AF37; /* Dorado sutil */
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: transparent;
+            border: 2px solid var(--gold-accent);
+            color: var(--gold-accent);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--gold-accent);
+            color: var(--text-dark);
+        }
+
+        /* --- SECCIONES PRINCIPALES --- */
+        section {
+            padding: 80px 0;
+        }
+
+        /* 1. Header & Nav */
+        header {
+            background-color: var(--text-light);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.9), rgba(30, 60, 26, 0.95)), 
+                        url('https://images.unsplash.com/photo-1595814529323-2eb2a75d5059?q=80&w=1600') no-repeat center center/cover;
+            color: var(--text-light);
+            text-align: center;
+            padding: 180px 0 120px;
+            margin-top: 60px; /* Space for fixed nav */
+        }
+
+        .hero h1 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* 3. Soluciones (Grilla) */
+        .soluciones {
+            background-color: var(--text-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--cream-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-green);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-icon {
+            margin-bottom: 20px;
+        }
+
+        .card-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--earth-brown);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-green);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* 4. Propuesta de Valor (Campesino vs Inversor) */
+        .valor {
+            background-color: #F4F1EA;
+        }
+
+        .valor-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .valor-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .valor-text ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .valor-text ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        .valor-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* 5. Contacto/Llamado a la acción */
+        .cta {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--text-light);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* 6. Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: rgba(255,255,255,0.7);
+            padding: 50px 0;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-top: 20px;
+        }
+
+        /* --- RESPONSIVE MAQUETACIÓN --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; gap: 10px; }
+            .nav-links { display: none; } /* Simplificado para móvil */
+            .valor-split { grid-template-columns: 1fr; }
+            .valor-image { order: -1; } /* Imagen arriba en móvil */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <svg viewBox="0 0 24 24"><path d="M17,8C17,8 17,2 12,2C7,2 7,8 7,8C7,8 2,8 2,13C2,18 7,18 7,18V22H17V18C17,18 22,18 22,13C22,8 17,8 17,8M12,4C14.7,4 15,6.1 15,6.9C15,7 15,7.1 15,7.1C14.1,7 13.1,7 12,7C10.9,7 9.9,7 9,7.1C9,7.1 9,7 9,6.9C9,6.1 9.3,4 12,4M5,16C4.4,16 4,15.6 4,15C4,13.7 4.7,13.1 5.4,13C6,12.9 6.6,13 7,13.2V16H5M15,20H9V18H15V20M19,16H17V13.2C17.4,13 18,12.9 18.6,13C19.3,13.1 20,13.7 20,15C20,15.6 19.6,16 19,16Z"/></svg>
+                    CosechApp
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#soluciones">Soluciones</a></li>
+                    <li><a href="#campesino">Para el Campo</a></li>
+                    <li><a href="#inversor">Inversores</a></li>
+                </ul>
+                <button class="btn btn-primary btn-sm">Probar Demo</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>CosechApp: Inteligencia con Raíces.</h1>
+            <p>La plataforma integral que une datos, clima y mercado para transformar el agro colombiano en un sector competitivo, sostenible y justo.</p>
+            <div class="hero-btns">
+                <a href="#campesino" class="btn btn-primary">Soy Productor</a>
+                <a href="#inversor" class="btn btn-accent">Oportunidad de Inversión</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="soluciones" class="soluciones">
+        <div class="container">
+            <h2 class="section-title">Nuestras Soluciones Integrales</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13.8,15.5L12.7,14.4C13.5,13.6 14,12.4 14,11.2C14,8.9 12.1,7 9.8,7C7.4,7 5.5,8.9 5.5,11.2C5.5,13.6 7.4,15.5 9.8,15.5C10.9,15.5 12,15 12.8,14.2L13.9,15.3L12,17.2L13.1,18.3L15,16.4L16.1,17.5L13.8,15.5M9.8,14C8.2,14 7,12.8 7,11.2C7,9.7 8.2,8.5 9.8,8.5C11.3,8.5 12.5,9.7 12.5,11.2C12.5,12.8 11.3,14 9.8,14M20,10H16V12H20V10M20,14H16V16H20V14M22,6H2V20H22V6M20,18H4V8H20V18Z"/></svg>
+                    </div>
+                    <h3>Estudio de Predio Actual</h3>
+                    <p>Diagnóstico avanzado de la salud del suelo y análisis geoespacial de tus lotes para una siembra precisa.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20.93,11C20.47,7.05 17.43,3.89 13.5,3.13C12.87,3 12.31,3 11.82,3.1C10.84,3.29 9.9,3.75 9.17,4.42C8.43,5.1 7.91,6 7.64,7.05C7.29,8.42 7.42,9.91 8.03,11.22C8.64,12.53 9.73,13.59 11.05,14.18C12.36,14.77 13.87,14.88 15.25,14.5C16.63,14.13 17.82,13.29 18.66,12.11C18.89,11.78 19.09,11.4 19.26,11H20.93M3.31,11H5.06C5.23,11.4 5.43,11.78 5.66,12.11C6.5,13.29 7.69,14.13 9.07,14.5C10.45,14.88 11.96,14.77 13.27,14.18C14.59,13.59 15.68,12.53 16.29,11.22C16.9,9.91 17.03,8.42 16.68,7.05C16.41,6 15.89,5.1 15.15,4.42C14.42,3.75 13.48,3.29 12.5,3.1C12,3 11.45,3 11.06,3.13C7.13,3.89 4.09,7.05 3.63,11H3.31Z"/></svg>
+                    </div>
+                    <h3>Análisis de Clima</h3>
+                    <p>Integración con estaciones meteorológicas regionales para alertas en tiempo real sobre heladas y lluvias.</p>
+                </div>
+                 <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M17.13,17C15.92,18.85 14.11,20.24 12,20.92C9.89,20.24 8.08,18.85 6.87,17C6.53,16.5 6.24,16 6,15.47C6,13.82 8.71,12.47 12,12.47C15.29,12.47 18,13.82 18,15.47C17.76,16 17.47,16.5 17.13,17Z"/></svg>
+                    </div>
+                    <h3>Evita la Sobreoferta</h3>
+                    <p>Mapa de calor regional de siembras similares. Decide qué cultivar basándote en la demanda real, protegiendo tus precios.</p>
+                </div>
+                 <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12,18H6V14H12M21,14V12L20,7H4L3,12V14H4V20H14V14H18V20H20V14M12,20H6V19H12M12,8H6V9H12M18,8H14V10H18Z"/></svg>
+                    </div>
+                    <h3>Ecosistema Comercial</h3>
+                    <p>Tienda de expensas para insumos trazables y contacto directo con la red logística de domiciliarios para sacar tu cosecha.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="campesino" class="valor">
+        <div class="container">
+            <div class="valor-split">
+                <div class="valor-text">
+                    <h2>Para el Productor Colombiano</h2>
+                    <p style="margin-bottom: 20px; color: #666;">CosechApp es tu aliado tecnológico en la finca. No más siembras a ciegas.</p>
+                    <ul>
+                        <li>Reduce riesgos climáticos con alertas tempranas.</li>
+                        <li>Siembra lo que el mercado necesita, no lo que todos siembran.</li>
+                        <li>Acceso a insumos y transporte certificado.</li>
+                        <li>Interfaz sobria y fácil de usar, diseñada para el campo.</li>
+                    </ul>
+                    <button class="btn btn-primary" style="margin-top: 20px;">Registrar mi Finca</button>
+                </div>
+                <div class="valor-image">
+                    <img src="https://images.unsplash.com/photo-1611210405230-e374d6f7b9f3?q=80&w=800" alt="Campesino colombiano">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inversor" class="valor" style="background-color: var(--text-light);">
+        <div class="container">
+            <div class="valor-split">
+                <div class="valor-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800" alt="Gráficos de datos agrícolas">
+                </div>
+                <div class="valor-text">
+                    <h2>Oportunidad de Inversión Impactante</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Invierte en el futuro de la seguridad alimentaria y la eficiencia del agro en Colombia.</p>
+                    <ul>
+                        <li>Modelo de negocio B2B y B2C escalable.</li>
+                        <li>Datos únicos sobre intención de siembra a nivel nacional.</li>
+                        <li>Impacto social directo en la rentabilidad rural.</li>
+                        <li>Equipo técnico y agronómico de primer nivel.</li>
+                    </ul>
+                    <button class="btn btn-accent" style="margin-top: 20px;">Solicitar Pitch Deck</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>¿Listo para cosechar el futuro?</h2>
+            <p>Ya sea que quieras optimizar tu producción o ser parte del cambio tecnológico en el campo, CosechApp tiene un lugar para ti.</p>
+            <button class="btn btn-accent btn-lg">Ponerse en Contacto</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="justify-content: center; color: rgba(255,255,255,0.8);">
+                 <svg viewBox="0 0 24 24" style="fill: rgba(255,255,255,0.8);"><path d="M17,8C17,8 17,2 12,2C7,2 7,8 7,8C7,8 2,8 2,13C2,18 7,18 7,18V22H17V18C17,18 22,18 22,13C22,8 17,8 17,8M12,4C14.7,4 15,6.1 15,6.9C15,7 15,7.1 15,7.1C14.1,7 13.1,7 12,7C10.9,7 9.9,7 9,7.1C9,7.1 9,7 9,6.9C9,6.1 9.3,4 12,4M5,16C4.4,16 4,15.6 4,15C4,13.7 4.7,13.1 5.4,13C6,12.9 6.6,13 7,13.2V16H5M15,20H9V18H15V20M19,16H17V13.2C17.4,13 18,12.9 18.6,13C19.3,13.1 20,13.7 20,15C20,15.6 19.6,16 19,16Z"/></svg>
+                CosechApp
+            </div>
+            <p>&copy; 2026 CosechApp SAS. Todos los derechos reservados.</p>
+            <p style="font-size: 0.7rem; margin-top: 5px;">Hecho con ❤️ en Colombia.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
